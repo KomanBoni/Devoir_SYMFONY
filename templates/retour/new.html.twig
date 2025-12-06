@@ -1,0 +1,29 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Partager mon expérience{% endblock %}
+
+{% block body %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-body p-5">
+                <div class="text-center mb-4">
+                    <i class="bi bi-chat-heart text-primary" style="font-size: 3rem;"></i>
+                    <h2 class="card-title mt-3">Partager mon expérience</h2>
+                    <p class="text-muted">Défi : <strong>{{ defi.titre }}</strong></p>
+                </div>
+
+                {{ form_start(form) }}
+                    {{ form_row(form.texte) }}
+
+                    <div class="mt-4">
+                        <button type="submit" class="btn btn-primary">Publier</button>
+                        <a href="{{ path('app_defi_show', {id: defi.id}) }}" class="btn btn-secondary">Annuler</a>
+                    </div>
+                {{ form_end(form) }}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+

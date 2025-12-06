@@ -1,0 +1,72 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Accueil - Application de Bienveillance{% endblock %}
+
+{% block body %}
+<div class="hero-section">
+    <h1><i class="bi bi-heart-fill"></i> Bienvenue !</h1>
+    <p class="lead">Découvrez des défis de bienveillance et partagez vos expériences pour créer un monde meilleur.</p>
+</div>
+
+<div class="row mb-5">
+    <div class="col-md-4 mb-4">
+        <div class="feature-card card">
+            <i class="bi bi-lightbulb-fill"></i>
+            <h4>Découvrez</h4>
+            <p class="text-muted">Explorez des défis inspirants de bienveillance</p>
+        </div>
+    </div>
+    <div class="col-md-4 mb-4">
+        <div class="feature-card card">
+            <i class="bi bi-share-fill"></i>
+            <h4>Partagez</h4>
+            <p class="text-muted">Racontez vos expériences et inspirez les autres</p>
+        </div>
+    </div>
+    <div class="col-md-4 mb-4">
+        <div class="feature-card card">
+            <i class="bi bi-people-fill"></i>
+            <h4>Connectez</h4>
+            <p class="text-muted">Rejoignez une communauté bienveillante</p>
+        </div>
+    </div>
+</div>
+
+{% if defi %}
+<div class="row">
+    <div class="col-lg-10 mx-auto">
+        <div class="card border-0 shadow-lg">
+            <div class="card-body p-5">
+                <div class="text-center mb-4">
+                    <i class="bi bi-star-fill text-warning" style="font-size: 3rem;"></i>
+                    <h2 class="mt-3 mb-3">Défi du jour</h2>
+                </div>
+                <div class="text-center">
+                    <h3 class="mb-4">{{ defi.titre }}</h3>
+                    <p class="lead mb-4">{{ defi.description }}</p>
+                    <a href="{{ path('app_defi_show', {id: defi.id}) }}" class="btn btn-primary btn-lg">
+                        <i class="bi bi-arrow-right-circle"></i> Voir les détails
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% else %}
+<div class="alert alert-info text-center">
+    <i class="bi bi-info-circle"></i> Aucun défi disponible pour le moment.
+</div>
+{% endif %}
+
+<div class="text-center mt-5">
+    <a href="{{ path('app_defis_list') }}" class="btn btn-outline-primary btn-lg me-3">
+        <i class="bi bi-list-ul"></i> Voir tous les défis
+    </a>
+    {% if not app.user %}
+    <a href="{{ path('app_register') }}" class="btn btn-primary btn-lg">
+        <i class="bi bi-person-plus"></i> Créer un compte
+    </a>
+    {% endif %}
+</div>
+{% endblock %}
+

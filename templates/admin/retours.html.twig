@@ -1,0 +1,54 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Gestion des retours{% endblock %}
+
+{% block body %}
+<h1 class="mb-4">Gestion des retours</h1>
+
+<div class="table-responsive">
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Texte</th>
+                <th>Défi</th>
+                <th>Utilisateur</th>
+                <th>État</th>
+                <th>Date</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for retour in retours %}
+            <tr>
+                <td>{{ retour.id }}</td>
+                <td>{{ retour.texte|slice(0, 50) }}...</td>
+                <td>{{ retour.defi.titre }}</td>
+                <td>{{ retour.utilisateur.nom }}</td>
+                <td>
+                    {% if retour.etatModeration.value == 'valide' %}
+                        <span class="badge bg-success">Validé</span>
+                    {% else %}
+                        <span class="badge bg-warning">En attente</span>
+                    {% endif %}
+                </td>
+                <td>{{ retour.dateRetour|date('d/m/Y') }}</td>
+                <td>
+                    {% if retour.etatModeration.value == 'en_attente' %}
+                    <a href="{{ path('app_admin_retour_valider', {id: retour.id}) }}" class="btn btn-sm btn-success">
+                        Valider
+                    </a>
+                    {% endif %}
+                    <a href="{{ path('app_admin_retour_supprimer', {id: retour.id}) }}" class="btn btn-sm btn-danger" onclick="return confirm('Êtes-vous sûr ?')">
+                        Supprimer
+                    </a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<a href="{{ path('app_admin') }}" class="btn btn-secondary">Retour</a>
+{% endblock %}
+

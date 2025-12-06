@@ -1,0 +1,52 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Gestion des défis{% endblock %}
+
+{% block body %}
+<h1 class="mb-4">Gestion des défis</h1>
+
+<div class="table-responsive">
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Titre</th>
+                <th>Type</th>
+                <th>État</th>
+                <th>Date</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for defi in defis %}
+            <tr>
+                <td>{{ defi.id }}</td>
+                <td>{{ defi.titre }}</td>
+                <td>{{ defi.type.value }}</td>
+                <td>
+                    {% if defi.etatModeration.value == 'valide' %}
+                        <span class="badge bg-success">Validé</span>
+                    {% else %}
+                        <span class="badge bg-warning">En attente</span>
+                    {% endif %}
+                </td>
+                <td>{{ defi.dateCreation|date('d/m/Y') }}</td>
+                <td>
+                    {% if defi.etatModeration.value == 'en_attente' %}
+                    <a href="{{ path('app_admin_defi_valider', {id: defi.id}) }}" class="btn btn-sm btn-success">
+                        Valider
+                    </a>
+                    {% endif %}
+                    <a href="{{ path('app_admin_defi_supprimer', {id: defi.id}) }}" class="btn btn-sm btn-danger" onclick="return confirm('Êtes-vous sûr ?')">
+                        Supprimer
+                    </a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<a href="{{ path('app_admin') }}" class="btn btn-secondary">Retour</a>
+{% endblock %}
+

@@ -1,0 +1,61 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ defi.titre }}{% endblock %}
+
+{% block body %}
+<div class="row">
+    <div class="col-lg-10 mx-auto">
+        <div class="card border-0 shadow-lg">
+            <div class="card-body p-5">
+                <div class="mb-4">
+                    <span class="badge bg-primary mb-3">
+                        {% if defi.type.value == 'officiel' %}
+                            <i class="bi bi-star-fill"></i> Défi Officiel
+                        {% else %}
+                            <i class="bi bi-lightbulb"></i> Défi Proposé
+                        {% endif %}
+                    </span>
+                </div>
+                <h1 class="card-title mb-4">{{ defi.titre }}</h1>
+                <div class="d-flex align-items-center text-muted mb-4">
+                    <span class="me-4"><i class="bi bi-calendar"></i> {{ defi.dateCreation|date('d/m/Y') }}</span>
+                    {% if defi.utilisateur %}
+                    <span><i class="bi bi-person"></i> Proposé par {{ defi.utilisateur.nom }}</span>
+                    {% endif %}
+                </div>
+                <hr class="my-4">
+                <p class="card-text lead">{{ defi.description }}</p>
+
+                {% if is_granted('ROLE_USER') %}
+                <div class="mt-5 text-center">
+                    <a href="{{ path('app_retour_new', {id: defi.id}) }}" class="btn btn-primary btn-lg">
+                        <i class="bi bi-chat-dots"></i> Partager mon expérience
+                    </a>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+
+        {% if defi.retours|length > 0 %}
+        <h3 class="mt-5 mb-3">Retours d'expérience</h3>
+        {% for retour in defi.retours %}
+            {% if retour.etatModeration.value == 'valide' or is_granted('ROLE_MODERATEUR') %}
+            <div class="card mb-3">
+                <div class="card-body">
+                    <p>{{ retour.texte }}</p>
+                    <p class="text-muted small">
+                        <i class="bi bi-person"></i> {{ retour.utilisateur.nom }}
+                        | <i class="bi bi-calendar"></i> {{ retour.dateRetour|date('d/m/Y') }}
+                    </p>
+                    <a href="{{ path('app_retour_show', {id: retour.id}) }}" class="btn btn-sm btn-outline-primary">
+                        Voir les commentaires
+                    </a>
+                </div>
+            </div>
+            {% endif %}
+        {% endfor %}
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
+
